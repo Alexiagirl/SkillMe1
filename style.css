@@ -3,7 +3,12 @@
     --secondary-color: #f4f4f9;
     --text-color: #292638;
     --background-color: #ffffff;
-    --main-font: Garamond, serif ;
+    --header-color: #7563D8;
+    --section-color: #dbcce2;
+    --card-color: #F3F0FF;
+    --button-bg: #eeeeee;
+    --button-text: #333333;
+    --main-font: Garamond, serif;
 }
 
 body {
@@ -11,10 +16,11 @@ body {
     background-color: var(--background-color);
     color: var(--text-color);
     margin: 0;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 header {
-    background-color:#7563D8;
+    background-color:var(--header-color);
     padding: 20px;
 }
 
@@ -56,7 +62,7 @@ nav h1{
     display: flex;
     /* margin-top: 15%;
     margin-bottom: 15%; */
-    background-color: rgb(219, 204, 226);
+    background-color: var(--section-color);
 }
 #about img{
     border-radius: 100%;
@@ -73,14 +79,14 @@ nav h1{
 }
 .project {
   display: flex;
-  background-color: #7563D8;
+  background-color: var(--header-color);
   justify-content: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   
   
 }
 .project div {
-  background-color: #F3F0FF;
+  background-color: var(--card-color);
   margin: 10px;
   padding: 20px;
   font-size: 30px;
@@ -108,7 +114,7 @@ nav h1{
     text-align: center;
     margin-top: 10%;
     margin-bottom: 10%;
-    background-color:#F3F0FF;
+    background-color:var(--section-color);
     padding: 10%;
 }
 #contact a{
@@ -215,7 +221,7 @@ html {
     border: none;
     border-radius: 20px;
     cursor: pointer;
-    background-color: #eeeeee;
+    background-color: var(--button-bg);
     color: #333333;
     transition: 0.3s;
 }
@@ -224,4 +230,101 @@ html {
 .filter-btn.active {
     background-color: #333333;
     color: white;
+}
+/* GitHub repositories section */
+
+#github {
+    padding: 60px 30px;
+    text-align: center;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+#repo-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+    );
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.repo-card {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.repo-card:hover {
+    transform: translateY(-5px);
+}
+
+.repo-card h2 {
+    color: var(--primary-color);
+    font-size: 22px;
+}
+
+.repo-card p {
+    line-height: 1.5;
+}
+
+.repo-card a {
+    color: var(--primary-color);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.repo-card a:hover {
+    text-decoration: underline;
+}
+
+/* Theme button */
+
+#theme-toggle {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+}
+
+/* Dark Mode */
+body.dark {
+    --primary-color: #a99fff;
+    --secondary-color: #252536;
+    --text-color: #f1f1f1;
+    --background-color: #181824;
+    --header-color: #29243f;
+    --section-color: #292536;
+    --card-color: #353347;
+    --button-bg: #45445a;
+    --button-text: #ffffff;
+}
+
+body.dark .filter-btn {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+}
+
+body.dark .filter-btn:hover,
+body.dark .filter-btn.active {
+    background-color: var(--primary-color);
+    color: #181824;
+}
+
+#language-filter {
+    padding: 12px 18px;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    background-color: var(--card-color);
+    color: var(--text-color);
+    font-size: 16px;
+    cursor: pointer;
+    margin: 15px;
 }

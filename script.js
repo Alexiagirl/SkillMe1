@@ -122,3 +122,139 @@ filterButtons.forEach(function(button) {
 });
 
 filterButtons[0].classList.add("active");
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(character) {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return entities[character];
+
+    });
+}
+
+async function loadRepos() {
+
+    const container = document.querySelector("#repo-container");
+
+    container.innerHTML = "<p>Loading repositories...</p>";
+
+    try {
+
+        const response = await fetch(
+            "https://api.github.com/users/Alexiagirl/repos"
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not fetch repositories");
+        }
+
+        const repos = await response.json();
+
+        // Get unique programming languages
+const languages = [...new Set(
+    repos.map(function(repo) {
+        return repo.language;
+    }).filter(Boolean)
+)].sort();
+
+// Get the dropdown
+const languageFilter = document.querySelector("#language-filter");
+
+// Add languages to the dropdown
+languageFilter.innerHTML =
+    '<option value="all">All Languages</option>' +
+    languages.map(function(language) {
+        return `<option value="${escapeHTML(language)}">
+            ${escapeHTML(language)}
+        </option>`;
+    }).join("");
+
+        repos.sort(function(a, b) {
+    return new Date(b.updated_at) - new Date(a.updated_at);
+});
+
+    function displayRepos(selectedLanguage = "all") {
+
+    const filteredRepos = selectedLanguage === "all"
+        ? repos
+        : repos.filter(function(repo) {
+            return repo.language === selectedLanguage;
+        });
+
+    container.innerHTML = filteredRepos.slice(0, 10).map(function(repo) {
+
+        return `
+            <div class="repo-card">
+                <h2>${escapeHTML(repo.name)}</h2>
+                <p>${escapeHTML(repo.description || "No description yet")}</p>
+                <p>Language: ${escapeHTML(repo.language || "Not specified")}</p>
+                <p>⭐ Stars: ${repo.stargazers_count}</p>
+                <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">
+                    View Repository
+                </a>
+            </div>
+        `;
+
+    }).join("");
+}
+
+displayRepos();
+
+languageFilter.addEventListener("change", function() {
+    displayRepos(this.value);
+});
+
+    } catch (error) {
+
+        container.innerHTML =
+            "<p>Sorry, we couldn't load your repositories. Please try again later.</p>";
+
+        console.error(error);
+
+    }
+        
+}
+loadRepos();
+
+// Select the theme button
+const themeToggle = document.querySelector("#theme-toggle");
+
+// Get the previously saved theme
+const savedTheme = localStorage.getItem("theme");
+
+// Apply dark mode if it was previously selected
+if (savedTheme === "dark") {
+
+    document.body.classList.add("dark");
+
+    themeToggle.textContent = "☀️ Light Mode";
+
+}
+
+// Switch themes when the button is clicked
+themeToggle.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+
+        localStorage.setItem("theme", "dark");
+
+        themeToggle.textContent = "☀️ Light Mode";
+
+    } else {
+
+        localStorage.setItem("theme", "light");
+
+        themeToggle.textContent = "🌙 Dark Mode";
+
+    }
+
+});
