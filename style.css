@@ -328,3 +328,75 @@ body.dark .filter-btn.active {
     cursor: pointer;
     margin: 15px;
 }
+
+
+/* Contact form */
+
+#contact {
+    padding: 60px 20px;
+}
+
+#contact-form {
+    max-width: 550px;
+    width: 100%;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 12px;
+    border: 1px solid #888;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.error-message {
+    color: #c62828;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+#form-status {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#contact-form button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+/* KEYBOARD ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 3px;
+}
+
